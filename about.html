@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Range</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="relative">
+    <!-- Navigation Bar -->
+    <nav class="bg-transparant shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-2">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Brand -->
+                <a href="index.html" class="flex items-center">
+                    <span class="text-xl font-bold text-blue-800"></span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-white hover:text-blue-600 transition">About Us</a>
+                    <a href="contact.html" class="text-white hover:text-blue-600 transition">Contact</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 text-gray-700 hover:text-blue-600 transition">Home</a>
+                <a href="product.html" class="py-2 text-blue-600 font-medium">Products</a>
+                <a href="about.html" class="py-2 text-gray-700 hover:text-blue-600 transition">About Us</a>
+                <a href="contact.html" class="py-2 text-gray-700 hover:text-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section with Product Range -->
+    <header class="relative">
+        <!-- White angled divider at top -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
+            <svg class="relative block w-full h-[70px]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <polygon points="0,0 100%,0 0,100%" class="fill-white" />
+            </svg>
+        </div>
+        
+        <!-- Hero section with background image -->
+        <div class="relative h-[100px] md:h-[300px]">
+            <!-- Background image -->
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/images/header_product.png'); filter: brightness(1.4);"></div>
+
+            <!-- Content overlay -->
+            <div class="absolute inset-0 bg-black/30 flex items-center">
+                <div class="container mx-auto px-4 md:px-10">
+                    <!-- Back button for mobile -->
+                    
+                    <h1 class="text-3xl md:text-5xl font-extrabold italic text-white">
+                        About ISM
+                    </h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- White angled divider at bottom -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[70px]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <polygon points="0,0 100%,0 0,100%" class="fill-white" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-white pt-16">
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
+            <svg class="relative block w-full h-[70px]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <polygon points="0,0 100%,0 0,100%" class="fill-white"></polygon>
+            </svg>
+        </div>
+    <!-- About Company -->
+    <section class="bg-white py-20 px-4 md:px-10">
+        <div class="max-w-full mx-auto grid md:grid-cols-2 gap-10 items-center">
+            <!-- Text -->
+            <div>
+                <h2 class="text-4xl md:text-7xl font-bold text-blue-800 mb-6">About Us</h2>
+                <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify">
+                    PT Indoseiki Sukses Mandiri merupakan perusahaan penyedia jasa di bidang industri manufaktur yang fokus pada pembuatan precision part, jig machining, fabrication, dan automation. Berdiri sejak tahun 2000, kami hadir untuk memberikan solusi teknik manufaktur yang presisi, efisien, dan berkualitas tinggi.
+                    <br><br>
+                    Dengan pengalaman lebih dari 25 tahun, PT Indoseiki terus berkembang dan berinovasi mengikuti perkembangan teknologi industri terkini. Kami telah dipercaya oleh berbagai perusahaan nasional sebagai mitra strategis dalam memenuhi kebutuhan komponen dan sistem produksi.
+                    <br><br>
+                    Komitmen kami terhadap integritas, kualitas terbaik, ketepatan waktu, serta pelayanan responsif dan solutif menjadi landasan utama dalam menjalin hubungan jangka panjang yang saling menguntungkan dengan para pelanggan.
+                </p>
+            </div>
+            <!-- Image -->
+            <div class="flex justify-center">
+                <img src="assets/images/pt.png"
+                    alt="Factory Illustration"
+                    class="shadow-lg object-cover border-1 border-blue-100 rounded-xl w-full max-w-[500px] h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section class="bg-gradiant-50 py-16 px-4 md:px-10">
+        <div class="max-w-full mx-auto">
+            <h3 class="text-4xl md:text-5xl font-bold text-blue-700 mb-10 text-center">Visi dan Misi</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Visi -->
+                <div class="bg-white border border-blue-700 rounded-xl p-6 md:p-10 shadow">
+                    <h4 class="text-2xl font-semibold text-blue-600 mb-4 text-center">Visi</h4>
+                    <p class="text-gray-700 text-base md:text-lg leading-relaxed text-center">
+                        Menjadi mitra strategis terpercaya dalam industri manufaktur berbasis teknologi tinggi.
+                    </p>
+                </div>
+                <!-- Misi -->
+                <div class="bg-white border border-blue-700 rounded-xl p-6 md:p-10 shadow">
+                    <h4 class="text-2xl font-semibold text-blue-600 mb-4 text-center">Misi</h4>
+                    <ul class="text-center list-disc pl-6 text-gray-700 text-base md:text-lg space-y-2 leading-relaxed">
+                        <li>Menyediakan layanan teknik manufaktur yang presisi dan efisien.</li>
+                        <li>Mengutamakan kualitas dan inovasi dalam setiap proses produksi.</li>
+                        <li>Menjalin kemitraan jangka panjang yang saling menguntungkan.</li>
+                        <li>Mendorong pertumbuhan melalui integritas dan profesionalisme.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Nilai Perusahaan -->
+    <section class="bg-white py-16 px-4 md:px-10">
+        <div class="max-w-full mx-auto">
+            <h3 class="text-4xl md:text-5xl text-center font-bold text-blue-700 mb-10">Nilai-Nilai Perusahaan</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-blue-800 rounded-xl p-6 shadow-sm font-serif text-center">
+                    <strong class="text-blue-800 ">Integritas</strong><br>
+                    Menjunjung tinggi kejujuran dalam setiap aspek bisnis.
+                </div>
+                <div class="bg-white border border-blue-800 rounded-xl p-6 shadow-sm font-serif text-center">
+                    <strong class="text-blue-800">Inovasi:</strong> <br>Terus beradaptasi dan menciptakan solusi baru.
+                </div>
+                <div class="bg-white border border-blue-500 rounded-xl p-6 shadow-sm font-serif text-center">
+                    <strong class="text-blue-800">Kualitas:</strong> <br>Memberikan hasil kerja terbaik kepada pelanggan.
+                </div>
+                <div class="bg-white border border-blue-500 rounded-xl p-6 shadow-sm font-serif text-center">
+                    <strong class="text-blue-800">Responsif:</strong> <br>Cepat tanggap terhadap kebutuhan dan perubahan.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mengapa Harus Indoseiki -->
+    <section class="bg-white py-16 px-4 md:px-10">
+        <div class="max-w-full mx-auto">
+            <div class="bg-white p-4 md:p-10">
+                <h3 class="text-2xl md:text-6xl font-bold text-blue-700 mb-2 text-center">keunggulan</h3>
+                <p class="text-1xl md:text-3xl font-bold text-blue-700 mb-8 text-center">PT Indoseiki Sukses Mandiri<p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 text-gray-700 text-base md:text-lg font-serif text-center">
+                    <div class="flex flex-col border border-blue-800 rounded-lg p-4 shadow-sm bg-white-500">
+                        <h4 class="font-bold text-blue-800 mb-2">Desain oleh Engineering Expert</h4>
+                        <p class="text-center">Pengerjaan gambar dilakukan oleh tenaga ahli menggunakan software teknologi terbaru untuk menjamin presisi dan efisiensi.</p>
+                    </div>
+                    <div class="flex flex-col border border-blue-800 rounded-lg p-4 shadow-sm bg-white text-center">
+                        <h4 class="font-bold text-blue-800 mb-2">Manajemen Profesional dan Terstruktur</h4>
+                        <p class="text-center">Manajemen yang terstruktur dan profesional membuat seluruh proses berjalan sistematis dan efisien.</p>
+                    </div>
+                    <div class="flex flex-col border border-blue-800 rounded-lg p-4 shadow-sm bg-white text-center">
+                        <h4 class="font-bold text-blue-800 mb-2">Tenaga Produksi Berpengalaman</h4>
+                        <p class="text-center">Operator berpengalaman lebih dari 10 tahun menjamin hasil kerja berkualitas tinggi dan konsisten.</p>
+                    </div>
+                    <div class="flex flex-col border border-blue-800 rounded-lg p-4 shadow-sm bg-white text-center">
+                        <h4 class="font-bold text-blue-800 mb-2">Quality Control Detail dan Modern</h4>
+                        <p class="text-center">QC dilakukan oleh staf berpengalaman dengan alat ukur canggih untuk memastikan akurasi produk.</p>
+                    </div>
+                    <div class="flex flex-col border border-blue-800 rounded-lg p-4 shadow-sm bg-white text-center">
+                        <h4 class="font-bold text-blue-800 mb-2text-center">Pengiriman Tepat Waktu</h4>
+                        <p class="text-center">Pengiriman dilakukan tepat waktu sesuai kesepakatan untuk menjaga kepuasan pelanggan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+      <footer class="bg-blue-800 text-white mt-5">
+  <div class="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+    <div>
+      <img src="assets/images/logo_ism.png" alt="Logo" class="w-16 h-16 mb-2" />
+      <p>Established in 2000, Indoseiki is known to be a constant and reliable supplier in the industry.</p>
+    </div>
+    <div>
+      <h4 class="font-mono text-lg md:font-bold mb-2">Company</h4>
+      <ul class="space-y-1">
+        <li><a href="about.html" class="hover:underline">About us</a></li>
+        <li><a href="certifications.html" class="hover:underline">Our FACILITIES</a></li>
+        <li><a href="products.html" class="hover:underline">Our Custamer</a></li>
+        <li><a href="contact.html" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono text-lg md:font-bold mb-2">Products</h4>
+      <ul class="space-y-1">
+        <li>Move Insert - Chain Insert</li>
+        <li>Novable Insert - Middle Get PIN</li>
+        <li>Borepin - Sprue Core</li>
+        <li>Sprue Bush -  Nozzle</li>
+        <li>Middle Insert - Gate Ring</li>
+      </ul>
+    </div>
+   <div>
+  <h4 class="font-mono text-lg md:font-bold mb-2">Sosial Media</h4>
+  <div class="flex flex-col gap-2">
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/username" target="_blank" class="flex items-center gap-2 hover:text-blue-600">
+      <!-- Icon LinkedIn -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 0h-14c-2.8 0-5 2.2-5 5v14c0 
+        2.8 2.2 5 5 5h14c2.8 0 5-2.2 
+        5-5v-14c0-2.8-2.2-5-5-5zm-11.5 
+        20h-3v-11h3v11zm-1.5-12.3c-1 
+        0-1.7-.8-1.7-1.7s.8-1.7 
+        1.7-1.7c1 0 1.7.8 1.7 
+        1.7s-.8 1.7-1.7 1.7zm14 
+        12.3h-3v-5.5c0-1.3-.5-2.2-1.6-2.2-.9 
+        0-1.4.6-1.7 1.1-.1.2-.1.5-.1.8v5.8h-3v-11h3v1.5c.4-.6 
+        1.1-1.5 2.7-1.5 2 0 3.4 1.3 
+        3.4 4.1v6.9z"/>
+      </svg>
+      LinkedIn
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/username" target="_blank" class="flex items-center gap-2 hover:text-pink-500">
+      <!-- Icon Instagram -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.2c3.2 0 3.6 0 4.9.1 
+        1.2.1 1.9.3 2.4.6.6.3 1 
+        .7 1.5 1.2.5.5.9.9 1.2 
+        1.5.3.5.5 1.2.6 2.4.1 
+        1.3.1 1.7.1 4.9s0 3.6-.1 
+        4.9c-.1 1.2-.3 1.9-.6 
+        2.4-.3.6-.7 1-1.2 
+        1.5-.5.5-.9.9-1.5 
+        1.2-.5.3-1.2.5-2.4.6-1.3.1-1.7.1-4.9.1s-3.6 
+        0-4.9-.1c-1.2-.1-1.9-.3-2.4-.6-.6-.3-1-.7-1.5-1.2-.5-.5-.9-.9-1.2-1.5-.3-.5-.5-1.2-.6-2.4C2.2 
+        15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.6-2.4.3-.6.7-1 
+        1.2-1.5.5-.5.9-.9 1.5-1.2.5-.3 
+        1.2-.5 2.4-.6C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 
+        0 8.3 0 7 0 5.7 0 4.9.2 
+        4.2.5c-.8.3-1.5.8-2.1 
+        1.4-.6.6-1.1 1.3-1.4 
+        2.1C.2 4.9 0 5.7 0 
+        7c0 1.3 0 1.7 0 5s0 
+        3.7.2 5c.2 1.3.5 2.1.8 
+        2.8.3.8.8 1.5 1.4 2.1.6.6 
+        1.3 1.1 2.1 1.4.7.3 1.5.6 
+        2.8.8 1.3.2 1.7.2 
+        5 .2s3.7 0 5-.2c1.3-.2 
+        2.1-.5 2.8-.8.8-.3 1.5-.8 
+        2.1-1.4.6-.6 1.1-1.3 
+        1.4-2.1.3-.7.6-1.5.8-2.8.2-1.3.2-1.7.2-5s0-3.7-.2-5c-.2-1.3-.5-2.1-.8-2.8-.3-.8-.8-1.5-1.4-2.1-.6-.6-1.3-1.1-2.1-1.4-.7-.3-1.5-.6-2.8-.8C15.7.2 
+        15.3 0 12 0z"/>
+        <circle cx="12" cy="12" r="3.2"/>
+      </svg>
+      Instagram
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/username" target="_blank" class="flex items-center gap-2 hover:text-blue-700">
+      <!-- Icon Facebook -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22.675 0h-21.35C.597 
+        0 0 .597 0 1.326v21.348C0 
+        23.403.597 24 1.326 24h11.495v-9.294H9.691V11.01h3.13V8.414c0-3.1 
+        1.894-4.788 4.659-4.788 1.325 
+        0 2.464.099 2.796.143v3.24l-1.918.001c-1.505 
+        0-1.797.715-1.797 
+        1.763v2.312h3.587l-.467 
+        3.696h-3.12V24h6.116C23.403 
+        24 24 23.403 24 
+        22.674V1.326C24 
+        .597 23.403 0 22.675 0z"/>
+      </svg>
+      Facebook
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@username" target="_blank" class="flex items-center gap-2 hover:text-black">
+      <!-- Icon TikTok -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2c0-.6.4-1 
+        1-1h2.1c.5 0 .9.4 1 
+        1 0 1.5.6 3 1.7 4 
+        1.1 1.1 2.6 1.7 4 
+        1.7.6 0 1 .4 1 
+        1v2.1c0 .6-.4 1-1 
+        1-1.8 0-3.6-.6-5-1.7v7.9c0 
+        3.9-3.1 7-7 7s-7-3.1-7-7 
+        3.1-7 7-7c.3 0 .7 0 1 .1v2.2c-.3-.1-.7-.1-1-.1-2.6 
+        0-4.7 2.1-4.7 4.7s2.1 
+        4.7 4.7 4.7 4.7-2.1 
+        4.7-4.7V2z"/>
+      </svg>
+      TikTok
+    </a>
+  </div>
+</div>
+
+  </div>
+  <div class="text-center py-4 border-t text-sm">© <?= date('Y') ?> Indoseiki Sukses Mandiri. All rights reserved.</div>
+</footer>
+
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

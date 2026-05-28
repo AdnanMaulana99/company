@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Company Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+  /* Responsif dan animasi */
+  
+:root {
+    --gap: 1.5rem;   /* gap antara item (sesuaikan jika ingin lebih rapat) */
+    --logo-h: 6rem;  /* default tinggi logo (akan diupdate via JS untuk akurasi) */
+  }
+
+  /* Animasi fade-up */
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Grid container: gunakan grid-auto-rows agar setiap baris konsisten */
+  
+  .customers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  row-gap: 1.25rem;
+  justify-items: center;
+  align-items: center;
+  transition: max-height .35s ease;
+  padding-bottom: 0.5rem;
+  max-height: 400px; /* tinggi default di mobile */
+  overflow: hidden;
+}
+
+/* hanya sembunyikan sebagian logo pada mobile dan tablet */
+@media (max-width: 1024px) {
+  .customers-grid {
+    overflow: hidden;
+  }
+}
+
+  /* Logo styling (gabungkan ke satu tempat) */
+  .customer-logo {
+    height: var(--logo-h);
+    width: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    display: block;
+    margin: 0 auto;
+    cursor: default;
+  }
+
+  /* Ketika terlihat: jalankan animasi */
+  .customer-logo.show {
+    animation: fadeUp 0.6s forwards;
+  }
+
+  /* Responsif: di layar kecil, 2 kolom */
+  @media (max-width: 768px) {
+    .customers-grid {
+      grid-template-columns: repeat(2, 1fr); /* 2 kolom agar 2 baris jadi 4 item terlihat (2x2) */
+      gap: 1rem;
+      row-gap: 1rem;
+    }
+    :root { --logo-h: 5rem; } /* default mobile; JS akan koreksi setelah load */
+  }
+
+  /* Layar besar: 5 kolom dan logo lebih besar */
+  @media (min-width: 1024px) {
+    .customers-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      row-gap: 1.5rem;
+       max-height: 800px;
+    }
+    :root { --logo-h: 7rem; }
+  }
+
+  /* Optional: tombol lihat semua (jika ingin) */
+  .customers-grid.expanded {
+    max-height: none; /* menampilkan semua */
+  }
+.customers-grid {
+  overflow: visible !important;
+}
+
+  @media (max-width: 768px) {
+    #productGrid, 
+    #facilitiesGrid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    #productGrid > div,
+    #facilitiesGrid > div {
+      flex: 0 0 auto;
+      width: 250px;
+      scroll-snap-align: start;
+    }
+
+    .transition {
+      transition: all 0.3s ease;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+   .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+         .transform-style-preserve-3d {
+        transform-style: preserve-3d;
+    }
+    
+    .rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+    
+    .group:hover .group-hover\:rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+    
+    /* Smooth 3D rotation effect */
+    .relative > img {
+        backface-visibility: hidden;
+        transition: all 0.7s ease;
+    }
+    
+    .transform {
+        transition: transform 0.7s ease;
+    }
+        .grid-background {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+        }
+        
+        .dot-grid-background {
+            background-image: radial-gradient(rgba(59, 130, 246, 0.2) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+        
+        .diagonal-grid-background {
+            background-image: 
+                linear-gradient(45deg, rgba(59, 130, 246, 0.1) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(59, 130, 246, 0.1) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(59, 130, 246, 0.1) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(59, 130, 246, 0.1) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+        }
+        
+        .animated-grid-background {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: center center;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+        
+        .blue-grid {
+            background-image: 
+                linear-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37, 99, 235, 0.15) 1px, transparent 1px);
+            background-size: 35px 35px;
+        }
+        
+        .subtle-grid {
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 25px 25px;
+        }     
+</style>
+
+  <body class="text-gray-800">
+  <header id="main-header" class="bg-blue-700 text-white shadow-md fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <!-- Logo + Nama -->
+      <div class="flex items-center space-x-2">
+        <img src="assets/images/logo_ism.png" alt="Logo" class="w-10 h-10 sm:w-14 sm:h-14 object-contain" />
+        <h1 class="text-sm sm:text-2xl font-extrabold
+font-weight: 900;">INDOSEIKI SUKSES MANDIRI</h1>
+      </div>
+
+      <!-- Hamburger button (hidden on md+) -->
+      <button id="nav-toggle" class="md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Navigation (hidden on small screens) -->
+       <nav id="nav-menu" class="hidden absolute top-20 right-4 bg-blue-700 text-white rounded-lg p-4 space-y-2 md:static md:bg-transparent md:flex md:space-x-6 md:space-y-0 md:p-0 md:rounded-none md:text-lg font-mono transition duration-300">
+        <a href="index.html" class="block md:inline hover:text-yellow-300 transition">Home</a>
+        <a href="about.html" class="block md:inline hover:text-yellow-300 transition">About</a>
+        <a href="product.html" class="block md:inline hover:text-yellow-300 transition">Products</a>
+        <a href="contact.html" class="block md:inline hover:text-yellow-300 transition">Contact</a>
+      </nav>
+    </div>
+    
+
+  </header>
+  
+<body> <!-- Header would be included here in PHP --> <!-- HERO SECTION --> 
+    <section class="relative w-full h-screen overflow-hidden"> 
+    <!-- Background Image --> 
+     <div id="bg-image" class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/images/bg.png');">
+
+     </div> 
+     <!-- Video --> <video id="bg-video" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" muted playsinline>
+         <source src="assets/videos/bg_video.mp4" type="video/mp4" /> Your browser does not support the video tag. </video> 
+         <!-- Hero Content --> 
+          <div id="hero-content" class="relative z-10 max-5xl mx-auto pt-40 pb-20 px-4 py-20 md:py-32 text-white text-center opacity-100 transition-opacity duration-1000">
+     <h2 class="text-[3rem] sm:text-[5rem] md:text-[7rem] lg:text-[9rem] xl:text-[10rem]
+      pt-6 pb-20 font-bold font-mono mb-6 bg-gradient-to-r from-blue-800 to-yellow-500 
+      bg-clip-text text-transparent text-center"> Reliable And Productive </h2>
+     <h3 class="text-lg text-center sm:text-xl md:text-2xl lg:text-3xl font-mono mb-4">Professional Manufacturing</h3>
+     <p class="text-base font-mono text-center sm:text-lg mb-6">Specialist Precision Part, Jig, Machining & Fabrication</p> 
+     <a href="about.html" class="bg-blue-800 px-4 py-2 text-center sm:px-6 sm:py-3 rounded-full font-mono hover:bg-purple-700 transition">Find Out More</a> 
+    </div>
+</section>
+    <!-- COMPANY INFO -->
+       <section class="bg-gradient-to-b from-blue-800 via-blue-800 to-blue">
+        <div class="max-w-[90rem] mx-auto grid md:grid-cols-2 gap-14 items-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-yellow-300 font-mono var(--font-mono) text-3xl sm:text-4xl md:text-5xl mb-6 text-flex fade-in-up">
+                    PT INDOSEIKI <br>SUKSES MANDIRI
+                </h3>
+                 <p class="text-white text-sm/6 text-sm sm:text-base md:text-lg mb-10 leading-relaxed text-justify fade-in-up">
+                    Didirikan pada tahun 2000, PT Indoseiki bertekad menjadi pemimpin dalam industri manufaktur nasional melalui inovasi berkelanjutan, efisiensi operasional, dan produk berkualitas tinggi. 
+                    Dengan dukungan manajemen yang profesional, tim produksi yang kompeten dan berpengalaman, serta pemanfaatan teknologi mesin produksi yang canggih, PT Indoseiki berkomitmen untuk membangun kemitraan strategis yang berkelanjutan dan terus beradaptasi dengan perkembangan teknologi serta dinamika industri modern.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="bg-blue-700 shadow-lg p-4 sm:p-6 rounded-xl text-center">
+                        <p id="counter" class="font-extrabold text-xl sm:text-2xl text-yellow-300">0</p>
+                        <p class="text-sm sm:text-base text-white mt-2">Years of activity</p>
+                    </div>
+                    <div class="bg-blue-700 shadow-lg p-4 sm:p-6 rounded-xl text-center">
+                        <p id="counter1" class="font-extrabold text-xl sm:text-2xl text-yellow-300">Team</p>
+                        <p class="text-sm sm:text-base text-white mt-2">Professionals in the industry</p>
+                    </div>
+                    <div class="bg-blue-700 shadow-lg p-4 sm:p-6 rounded-xl text-center">
+                        <p class="font-extrabold text-xl sm:text-2xl text-yellow-300">State of the Art</p>
+                        <p class="text-sm sm:text-base text-white mt-2">Equipment</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 md:mt-0">
+                <img src="assets/images/building.jpg" alt="Company Building" class="w-full h-auto object-cover rounded-2xl shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR FACILITIES -->
+    <section class="relative py-20 p-8">
+    <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
+        <svg class="relative block w-full h-[70px]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="0,0 100%,0 0,100%" class="fill-white" />
+        </svg>
+    </div>
+            <h3 class="text-blue-700 text-center font-mono text-5xl mb-4">OUR FACILITIES</h3>
+            <p class="text-gray-700 text-center text-lg mb-12 leading-relaxed">
+                Perusahaan kami didukung oleh fasilitas produksi yang modern dan lengkap untuk menjamin kualitas serta efisiensi dalam setiap proses manufaktur.
+                <br>Beberapa fasilitas utama yang kami miliki antara lain:
+            </p>
+
+            <div id="facilitiesGrid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-10">
+                <!-- Facility 1 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/bubut_manual.png" alt="Mesin Bubut Manual" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Mesin Bubut Manual</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 2 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/clynder.png" alt="Mesin Clynder Grinding" class="mx-auto h-200 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Mesin Clynder Grinding</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 3 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/cnc_lathes.png" alt="CNC Lathes" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">CNC Lathes</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 4 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/cnc_milling_quaser.png" alt="CNC Milling Quaser" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">CNC Milling Quaser</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 5 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/cnc_milling.png" alt="CNC Milling" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">CNC Milling</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 6 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/wirecute.png" alt="Wirecut Machine" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Wirecut Machine</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 7 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/contracer.png" alt="Contracer Machine" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Contracer Machine</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 8 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/refrigator.png" alt="Refrigerator Unit" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Refrigerator Unit</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 9 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/3d.png" alt="3D Measuring Machine" class="mx-auto h-500 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-8">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">3D Measuring Machine</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 10 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/surface-manual.png" alt="Manual Surface Grinder" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Manual Surface Grinder</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 11 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/surface.png" alt="Automatic Surface Grinder" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">Automatic Surface Grinder</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+                
+                <!-- Facility 12 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center border-l-indigo-500 border-indigo-200 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition duration-300">
+                    <img src="assets/images/edm.png" alt="EDM Machine" class="mx-auto h-100 object-contain mb-10" />
+                    <div class="flex justify-between items-center mt-4">
+                        <div class="bg-blue-700 text-white p-2 rounded-l-md text-xs font-bold w-1/2">EDM Machine</div>
+                        <div class="bg-yellow-300 text-gray-800 p-2 rounded-r-md text-xs font-medium w-1/2">Spesifikasi Mesin</div>
+                    </div>
+                </div>
+            </div>
+        
+    </section>
+     <!-- PRODUCT RANGE -->
+<section class="relative py-20 p-8">
+    <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
+        <svg class="relative block w-full h-[70px]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <polygon points="0,0 100%,0 0,100%" class="fill-white" />
+        </svg>
+    </div>
+    <div class="text-center mb-10">
+         <h3 class="text-blue-700 font-mono text-4xl md:text-5xl mb-4">PRODUCT RANGE</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-10" id="productGrid">
+            <!-- Product 1 -->
+            <div class="flex flex-col items-center text-center p-6 bg-white border border-indigo-500 rounded-lg shadow-sm hover:shadow-md transition group">
+                <div class="relative w-24 h-24 md:w-28 md:h-28 mb-6 group-hover:rotate-y-180 transition-transform duration-700 transform-style-preserve-3d">
+                    <img src="assets/images/SPRUE_BUSH.png" alt="Sprue Bush" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0" />
+                    <img src="assets/images/SPRUE_BUSH.png" alt="Sprue Bush Back" class="absolute top-0 left-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform rotate-y-180" />
+                </div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Sprue Bush</h4>
+                <p class="text-gray-600 text-sm mb-4">Essential for guiding molten material into molds.</p>
+                <a href="product.html" class="text-blue-600 font-medium inline-flex items-center hover:underline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                    Explore products
+                </a>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="flex flex-col items-center text-center p-6 bg-white border border-indigo-500 rounded-lg shadow-sm hover:shadow-md transition group">
+                <div class="relative w-24 h-24 md:w-28 md:h-28 mb-6 group-hover:rotate-y-180 transition-transform duration-700 transform-style-preserve-3d">
+                    <img src="assets/images/SPRUE_CORE.png" alt="Sprue Core" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0" />
+                    <img src="assets/images/SPRUE_CORE.png" alt="Sprue Core Back" class="absolute top-0 left-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform rotate-y-180" />
+                </div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Sprue Core</h4>
+                <p class="text-gray-600 text-sm mb-4">Supports accurate and clean mold injection.</p>
+                <a href="product.html" class="text-blue-600 font-medium inline-flex items-center hover:underline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                    Explore products
+                </a>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="flex flex-col items-center text-center p-6 bg-white border border-indigo-500 rounded-lg shadow-sm hover:shadow-md transition group">
+                <div class="relative w-24 h-24 md:w-28 md:h-28 mb-6 group-hover:rotate-y-180 transition-transform duration-700 transform-style-preserve-3d">
+                    <img src="assets/images/MIDDLE_GATE_PIN.png" alt="Middle Gate Pin" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0" />
+                    <img src="assets/images/MIDDLE_GATE_PIN.png" alt="Middle Gate Pin Back" class="absolute top-0 left-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform rotate-y-180" />
+                </div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Middle Gate Pin</h4>
+                <p class="text-gray-600 text-sm mb-4">Ensures consistent flow and gate control.</p>
+                <a href="product.html" class="text-blue-600 font-medium inline-flex items-center hover:underline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                    Explore products
+                </a>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="flex flex-col items-center text-center p-6 bg-white border border-indigo-500 rounded-lg shadow-sm hover:shadow-md transition group">
+                <div class="relative w-24 h-24 md:w-28 md:h-28 mb-6 group-hover:rotate-y-180 transition-transform duration-700 transform-style-preserve-3d">
+                    <img src="assets/images/MIDDLE_INSERT.png" alt="Middle Insert" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0" />
+                    <img src="assets/images/MIDDLE_INSERT.png" alt="Middle Insert Back" class="absolute top-0 left-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform rotate-y-180" />
+                </div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Middle Insert</h4>
+                <p class="text-gray-600 text-sm mb-4">Durable inserts for optimized performance.</p>
+                <a href="product.html" class="text-blue-600 font-medium inline-flex items-center hover:underline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                    Explore products
+                </a>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="flex flex-col items-center text-center p-6 bg-white border border-indigo-500 rounded-lg shadow-sm hover:shadow-md transition group">
+                <div class="relative w-24 h-24 md:w-28 md:h-28 mb-6 group-hover:rotate-y-180 transition-transform duration-700 transform-style-preserve-3d">
+                    <img src="assets/images/MOVE_INSERT.png" alt="Move Insert" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0" />
+                    <img src="assets/images/MOVE_INSERT.png" alt="Move Insert Back" class="absolute top-0 left-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform rotate-y-180" />
+                </div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Move Insert</h4>
+                <p class="text-gray-600 text-sm mb-4">Precision parts to enhance mold movement.</p>
+                <a href="product.html" class="text-blue-600 font-medium inline-flex items-center hover:underline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                    Explore products
+                </a>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="flex flex-col items-center text-center p-6 bg-white border border-indigo-500 rounded-lg shadow-sm hover:shadow-md transition group">
+                <div class="relative w-24 h-24 md:w-28 md:h-28 mb-6 group-hover:rotate-y-180 transition-transform duration-700 transform-style-preserve-3d">
+                    <img src="assets/images/NOZZLE.png" alt="Nozzle" class="w-full h-full object-contain transition-opacity duration-300 group-hover:opacity-0" />
+                    <img src="assets/images/NOZZLE.png" alt="Nozzle Back" class="absolute top-0 left-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform rotate-y-180" />
+                </div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Nozzle</h4>
+                <p class="text-gray-600 text-sm mb-4">Directs material flow with high precision.</p>
+                <a href="product.html" class="text-blue-600 font-medium inline-flex items-center hover:underline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                    Explore products
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white py-16 overflow-hidden">
+  <div class="text-center mb-10">
+    <h3 class="text-blue-700 font-mono text-4xl md:text-5xl mb-4">
+      Trusted Industry Partners
+    </h3>
+    <p class="text-gray-600 text-lg font-mono">
+      Supporting various manufacturing sectors with precision and reliability
+    </p>
+  </div>
+
+  <!-- MARQUEE CONTAINER -->
+  <div class="relative w-full overflow-hidden">
+
+    <div class="flex marquee gap-10 items-center">
+
+      <!-- LOGO SET 1 -->
+      <img src="assets/images/sannohashi.png" class="logo" />
+      <img src="assets/images/YAMAHA.jpg" class="logo" />
+      <img src="assets/images/united tractor.png" class="logo" />
+      <img src="assets/images/SKF.png" class="logo" />
+      <img src="assets/images/Hitachi.png" class="logo" />
+      <img src="assets/images/musashi.png" class="logo" />
+
+      <!-- DUPLIKASI (WAJIB untuk infinite) -->
+      <img src="assets/images/sannohashi.png" class="logo" />
+      <img src="assets/images/YAMAHA.jpg" class="logo" />
+      <img src="assets/images/united tractor.png" class="logo" />
+      <img src="assets/images/SKF.png" class="logo" />
+      <img src="assets/images/Hitachi.png" class="logo" />
+      <img src="assets/images/musashi.png" class="logo" />
+
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <p class="text-xs text-gray-400 text-center mt-6">
+    *Some client identities are partially displayed to maintain confidentiality.
+  </p>
+</section>
+
+    <footer class="bg-blue-700 text-white mt-5">
+  <div class="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+    <div>
+      <img src="assets/images/logo_ism.png" alt="Logo" class="w-16 h-16 mb-2" />
+      <p>Established in 2000, Indoseiki is known to be a constant and reliable supplier in the industry.</p>
+    </div>
+    <div>
+      <h4 class="font-mono text-lg md:font-bold mb-2">Company</h4>
+      <ul class="space-y-1">
+        <li><a href="about.html" class="hover:underline">About us</a></li>
+        <li><a href="certifications.html" class="hover:underline">Our FACILITIES</a></li>
+        <li><a href="products.html" class="hover:underline">Our Custamer</a></li>
+        <li><a href="contact.html" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono text-lg md:font-bold mb-2">Products</h4>
+      <ul class="space-y-1">
+        <li>Move Insert - Chain Insert</li>
+        <li>Novable Insert - Middle Get PIN</li>
+        <li>Borepin - Sprue Core</li>
+        <li>Sprue Bush -  Nozzle</li>
+        <li>Middle Insert - Gate Ring</li>
+      </ul>
+    </div>
+   <div>
+  <h4 class="font-mono text-lg md:font-bold mb-2">Sosial Media</h4>
+  <div class="flex flex-col gap-2">
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/username" target="_blank" class="flex items-center gap-2 hover:text-blue-600">
+      <!-- Icon LinkedIn -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 0h-14c-2.8 0-5 2.2-5 5v14c0 
+        2.8 2.2 5 5 5h14c2.8 0 5-2.2 
+        5-5v-14c0-2.8-2.2-5-5-5zm-11.5 
+        20h-3v-11h3v11zm-1.5-12.3c-1 
+        0-1.7-.8-1.7-1.7s.8-1.7 
+        1.7-1.7c1 0 1.7.8 1.7 
+        1.7s-.8 1.7-1.7 1.7zm14 
+        12.3h-3v-5.5c0-1.3-.5-2.2-1.6-2.2-.9 
+        0-1.4.6-1.7 1.1-.1.2-.1.5-.1.8v5.8h-3v-11h3v1.5c.4-.6 
+        1.1-1.5 2.7-1.5 2 0 3.4 1.3 
+        3.4 4.1v6.9z"/>
+      </svg>
+      LinkedIn
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/username" target="_blank" class="flex items-center gap-2 hover:text-pink-500">
+      <!-- Icon Instagram -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.2c3.2 0 3.6 0 4.9.1 
+        1.2.1 1.9.3 2.4.6.6.3 1 
+        .7 1.5 1.2.5.5.9.9 1.2 
+        1.5.3.5.5 1.2.6 2.4.1 
+        1.3.1 1.7.1 4.9s0 3.6-.1 
+        4.9c-.1 1.2-.3 1.9-.6 
+        2.4-.3.6-.7 1-1.2 
+        1.5-.5.5-.9.9-1.5 
+        1.2-.5.3-1.2.5-2.4.6-1.3.1-1.7.1-4.9.1s-3.6 
+        0-4.9-.1c-1.2-.1-1.9-.3-2.4-.6-.6-.3-1-.7-1.5-1.2-.5-.5-.9-.9-1.2-1.5-.3-.5-.5-1.2-.6-2.4C2.2 
+        15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.6-2.4.3-.6.7-1 
+        1.2-1.5.5-.5.9-.9 1.5-1.2.5-.3 
+        1.2-.5 2.4-.6C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 
+        0 8.3 0 7 0 5.7 0 4.9.2 
+        4.2.5c-.8.3-1.5.8-2.1 
+        1.4-.6.6-1.1 1.3-1.4 
+        2.1C.2 4.9 0 5.7 0 
+        7c0 1.3 0 1.7 0 5s0 
+        3.7.2 5c.2 1.3.5 2.1.8 
+        2.8.3.8.8 1.5 1.4 2.1.6.6 
+        1.3 1.1 2.1 1.4.7.3 1.5.6 
+        2.8.8 1.3.2 1.7.2 
+        5 .2s3.7 0 5-.2c1.3-.2 
+        2.1-.5 2.8-.8.8-.3 1.5-.8 
+        2.1-1.4.6-.6 1.1-1.3 
+        1.4-2.1.3-.7.6-1.5.8-2.8.2-1.3.2-1.7.2-5s0-3.7-.2-5c-.2-1.3-.5-2.1-.8-2.8-.3-.8-.8-1.5-1.4-2.1-.6-.6-1.3-1.1-2.1-1.4-.7-.3-1.5-.6-2.8-.8C15.7.2 
+        15.3 0 12 0z"/>
+        <circle cx="12" cy="12" r="3.2"/>
+      </svg>
+      Instagram
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/username" target="_blank" class="flex items-center gap-2 hover:text-blue-700">
+      <!-- Icon Facebook -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22.675 0h-21.35C.597 
+        0 0 .597 0 1.326v21.348C0 
+        23.403.597 24 1.326 24h11.495v-9.294H9.691V11.01h3.13V8.414c0-3.1 
+        1.894-4.788 4.659-4.788 1.325 
+        0 2.464.099 2.796.143v3.24l-1.918.001c-1.505 
+        0-1.797.715-1.797 
+        1.763v2.312h3.587l-.467 
+        3.696h-3.12V24h6.116C23.403 
+        24 24 23.403 24 
+        22.674V1.326C24 
+        .597 23.403 0 22.675 0z"/>
+      </svg>
+      Facebook
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@username" target="_blank" class="flex items-center gap-2 hover:text-black">
+      <!-- Icon TikTok -->
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2c0-.6.4-1 
+        1-1h2.1c.5 0 .9.4 1 
+        1 0 1.5.6 3 1.7 4 
+        1.1 1.1 2.6 1.7 4 
+        1.7.6 0 1 .4 1 
+        1v2.1c0 .6-.4 1-1 
+        1-1.8 0-3.6-.6-5-1.7v7.9c0 
+        3.9-3.1 7-7 7s-7-3.1-7-7 
+        3.1-7 7-7c.3 0 .7 0 1 .1v2.2c-.3-.1-.7-.1-1-.1-2.6 
+        0-4.7 2.1-4.7 4.7s2.1 
+        4.7 4.7 4.7 4.7-2.1 
+        4.7-4.7V2z"/>
+      </svg>
+      TikTok
+    </a>
+  </div>
+</div>
+
+  </div>
+  <div class="text-center py-4 border-t text-sm">© <?= date('Y') ?> Indoseiki Sukses Mandiri. All rights reserved.</div>
+</footer>
+
+<!-- Main Script -->
+<script>
+function setTwoRowHeight() {
+  const grid = document.querySelector('.customers-grid');
+  const firstLogo = document.querySelector('.customer-logo');
+  if (!grid || !firstLogo) return;
+
+  // Jika layar desktop (>1024px), tampilkan semua logo penuh
+  if (window.innerWidth > 1024) {
+    grid.style.removeProperty('max-height');
+    grid.style.removeProperty('overflow');
+    grid.style.removeProperty('transition');
+    return;
+  }
+
+  // Jika mobile/tablet, batasi 2 baris logo
+  const logoRect = firstLogo.getBoundingClientRect();
+  const computedStyle = getComputedStyle(grid);
+  const gap = parseFloat(computedStyle.rowGap) || 24;
+  const buffer = 8;
+
+  const twoRowHeight = (logoRect.height + buffer) * 2 + gap;
+
+  grid.style.maxHeight = `${twoRowHeight}px`;
+  grid.style.overflow = 'hidden';
+  grid.style.transition = 'max-height 0.4s ease-in-out';
+}
+
+// Observer animasi fade-in saat scroll
+function initObserver() {
+  const logos = document.querySelectorAll('.customer-logo');
+  if (!logos.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        } else {
+          entry.target.classList.remove('show');
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  logos.forEach((logo) => observer.observe(logo));
+}
+
+// Jalankan fungsi saat load & resize
+window.addEventListener('load', () => {
+  setTwoRowHeight();
+  initObserver();
+  setTimeout(setTwoRowHeight, 400);
+});
+
+window.addEventListener('resize', () => {
+  setTwoRowHeight();
+});
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Toggle nav-menu on mobile
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Change header color on scroll
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.remove('bg-transparent');
+        header.classList.add('bg-blue-800', 'shadow-lg');
+      } else {
+        header.classList.remove('bg-blue-800', 'shadow-lg');
+        header.classList.add('bg-transparent');
+      }
+    });
+
+    // Product item hover effect
+    const grid = document.getElementById('productGrid');
+    if (grid) {
+      const items = grid.querySelectorAll('.product-item');
+      items.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+          items.forEach(other => {
+            if (other !== item) other.classList.add('opacity-40');
+          });
+        });
+        item.addEventListener('mouseleave', () => {
+          items.forEach(other => {
+            other.classList.remove('opacity-40');
+          });
+        });
+      });
+    }
+
+    // Hero section video animation
+    const bgImage = document.getElementById('bg-image');
+    const content = document.getElementById('hero-content');
+    const bgVideo = document.getElementById('bg-video');
+    const delayMs = 1000;
+
+    if (bgImage && bgVideo && content) {
+      setTimeout(() => {
+        bgImage.style.opacity = 0;
+        content.style.opacity = 1;
+        bgVideo.style.opacity = 1;
+        bgVideo.play();
+      }, delayMs);
+
+      bgVideo.addEventListener('ended', () => {
+        bgImage.style.opacity = 1;
+        content.style.opacity = 1;
+        bgVideo.style.opacity = 0;
+      });
+
+      bgVideo.addEventListener('mouseenter', () => {
+        bgVideo.currentTime = 0;
+        bgVideo.play();
+        bgVideo.style.opacity = 1;
+      });
+
+      bgVideo.addEventListener('click', () => {
+        bgVideo.currentTime = 0;
+        bgVideo.play();
+        bgVideo.style.opacity = 1;
+      });
+    } else {
+      console.warn('bgImage, bgVideo, atau content tidak ditemukan.');
+    }
+    const fadeElements = document.querySelectorAll('.fade-in-up');
+    
+    const checkPosition = function() {
+        fadeElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementBottom = element.getBoundingClientRect().bottom;
+            const elementVisible = 100; // Jarak trigger dari viewport
+            
+            // Cek jika elemen masuk viewport (dari atas atau bawah)
+            if (elementTop < window.innerHeight - elementVisible && elementBottom > elementVisible) {
+                element.classList.add('active');
+            } else {
+                element.classList.remove('active'); // Optional: untuk mengulang animasi
+            }
+        });
+    };
+    
+    // Jalankan pertama kali
+    checkPosition();
+    
+    // Jalankan saat scroll
+    window.addEventListener('scroll', checkPosition);
+    
+    // Optional: Jalankan juga saat resize untuk handle responsive
+    window.addEventListener('resize', checkPosition);
+    
+    // Elements to animate with typing effect
+    const typingElements = [
+        {
+            element: document.getElementById('counter1'),
+            text: "Team",
+            originalText: "Team",
+            speed: 150 // typing speed in ms
+        },
+        {
+            element: document.querySelector('.bg-blue-700:nth-child(3) p:first-child'),
+            text: "State of the Art",
+            originalText: "State of the Art",
+            speed: 150
+        }
+    ];
+
+    // Typing animation function
+    function typeWriter(element, fullText, speed) {
+        let i = 0;
+        element.textContent = '';
+        
+        function type() {
+            if (i < fullText.length) {
+                element.textContent += fullText.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
+    // Years counter animation with scroll detection
+const counterE2 = document.getElementById("counter");
+if (counterE2) {
+    const target = 25;
+    const speed = 50;
+    let current = 0;
+    let counterInterval;
+    let hasAnimated = false;
+
+    // Counter animation function
+    const updateCounter = () => {
+        if (current < target) {
+            current++;
+            counterE2.textContent = current + "+";
+            counterInterval = setTimeout(updateCounter, speed);
+        } else {
+            counterE2.textContent = target + "+";
+        }
+    };
+
+    // Reset counter
+    const resetCounter = () => {
+        clearTimeout(counterInterval);
+        current = 0;
+        counterE2.textContent = "0";
+        hasAnimated = false;
+    };
+
+    // Intersection Observer setup
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                if (!hasAnimated) {
+                    updateCounter();
+                    hasAnimated = true;
+                }
+            } else {
+                // Optional: Uncomment to reset when element leaves viewport
+                // resetCounter();
+            }
+        });
+    }, {
+        threshold: 0.5, // Trigger when 50% of element is visible
+        rootMargin: '0px 0px -100px 0px' // Adjust trigger point
+    });
+
+    // Observe the counter element
+    observer.observe(counterE2);
+
+    // Initialize counter
+    counterE2.textContent = "0";
+}
+
+    // Reset text to original
+    function resetText(element, originalText) {
+        element.textContent = originalText;
+    }
+
+    // Check if element is in viewport
+    function isInViewport(element) {
+        const rect = element.getBoundingClientRect();
+        return (
+            rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.75 &&
+            rect.bottom >= (window.innerHeight || document.documentElement.clientHeight) * 0.25
+        );
+    }
+
+    // Handle scroll events with Intersection Observer for better performance
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const targetElement = entry.target;
+            const typingElement = typingElements.find(el => el.element === targetElement);
+            
+            if (typingElement) {
+                if (entry.isIntersecting) {
+                    if (!typingElement.hasAnimated) {
+                        typeWriter(typingElement.element, typingElement.text, typingElement.speed);
+                        typingElement.hasAnimated = true;
+                    }
+                } else {
+                    // Reset animation when element leaves viewport
+                    resetText(typingElement.element, typingElement.originalText);
+                    typingElement.hasAnimated = false;
+                }
+            }
+        });
+    }, {
+        threshold: 0.5,
+        rootMargin: '0px 0px -100px 0px'
+    });
+
+    // Observe all typing elements
+    typingElements.forEach(item => {
+        observer.observe(item.element);
+        
+        // Initialize with original text
+        item.element.textContent = item.originalText;
+        item.hasAnimated = false;
+    });
+
+    // Trigger animations for elements already in view on load
+    typingElements.forEach(item => {
+        if (isInViewport(item.element)) {
+            typeWriter(item.element, item.text, item.speed);
+            item.hasAnimated = true;
+        }
+        
+    });
+});
+</script>
+
+<style>
+    .transform-style-preserve-3d {
+        transform-style: preserve-3d;
+    }
+    
+    .rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+    
+    .group:hover .group-hover\:rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+    
+    /* Smooth 3D rotation effect */
+    .relative > img {
+        backface-visibility: hidden;
+        transition: all 0.7s ease;
+    }
+    
+    .transform {
+        transition: transform 0.7s ease;
+    }
+</style>
+</body>
+</html>
